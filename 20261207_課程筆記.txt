@@ -1,0 +1,51 @@
+
+
+1. DL Advance技術
+   7個path脈絡
+
+2. 傳統AI x Security
+   (前處理)
+   
+3. 漏洞掃描
+   (專業)
+   (HW3)
+   
+4. HW#1 -> HW#3 安全性
+
+
+give me https://github.com/PacktPublishing/Hands-On-Artificial-Intelligence-for-Cybersecurity/tree/master outline 
+
+
+
+#
+give me a complete sk-learn code to solve this problem, follow crisp-dm
+
+# 
+give me complete source codes
+
+# 
+convert to tensor flow 
+
+#
+suggest to add necessary callback function
+
+#
+suggest to add model training and optimization technique
+
+
+# 
+i want to do ablation test, suggest
+
+#
+tell me top 5 literature on this problem , how do they do 
+
+#
+i want to apply them into my wifi finger print with visual fingerprint
+
+
+
+
+
+
+
+

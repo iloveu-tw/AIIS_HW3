@@ -1,0 +1,13 @@
+.DS_Store
+.npp-md-preview.html
+.env
+.env.*
+!.env.example
+npm-debug.log*
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+
+# Personal class schedule; not part of the HW3 deliverables.
+今晚課堂確認清單-*.md

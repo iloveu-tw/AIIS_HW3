@@ -1,0 +1,41 @@
+
+20261207_HW3
+
+# HW3_web加上安全掃描與修補
+
+step1 : Build your web (HW1_天氣預報網站)	fork github
+step2 : 掃描弱點 (Kali-C package)
+step3 : 修補報告
+
+----------------------------------------
+
+Lab13 : 安全錯誤處理與資訊最小化
+
+Lab14 : CWA API 金鑰與秘密管理
+
+Lab15 : SAST靜態安全分析 : 判讀與修正驗收
+
+Lab16 : 
+
+Lab18 : 
+整合成果
+
+
+Kali-C :
+# i have CWA weather web site code
+  use kali-c tools to scab security problems , 
+  list top 5 problems
+
+# 你最後可以產生報告, 說明我的web有什麼資安漏洞嗎 ? 你需要用到什麼kali-c的tools, 
+  need i install them or you can use openAI work to help me
+
+# about 2nd phase, it that possible you do that for me,
+  which means you test for me using Kali-c, i don't want to install
+
+# give me an example of header security, compare not save with a modified table
+
+
+
+
+
+
