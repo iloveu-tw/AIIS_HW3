@@ -14,6 +14,8 @@
 
 作業區可直接使用[結論核心摘要](./hw3-work/submission/結論核心摘要_作業區貼文.md)及[說明圖片](./hw3-work/submission/HW3_作業區說明圖.png)。
 
+[HW3 互動式專案流程圖](./hw3-work/submission/HW3_專案流程圖.html)以 archify 製作，頂端五個章節可逐段切換，也可按「Play story」輪播；每個節點標示核心動作，章節提供重點說明。原始[流程圖規格](./hw3-work/lab-notes/hw3-project-workflow.archify.json)與[瀏覽器檢查回執](./hw3-work/evidence/command-logs/PL-051_archify-visual-check.json)一併保存。繁體中文為圖面內容語言，工具內建操作介面使用英文。
+
 ## 目錄
 
 ```text

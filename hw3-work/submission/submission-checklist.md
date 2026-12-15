@@ -6,6 +6,7 @@
 | 單檔 PDF，含前後比較圖 | 完成 | [final-security-report.pdf](final-security-report.pdf)，5 頁、1 張內嵌圖；作業區摘要圖另附 PNG |
 | 作業區貼文文字 | 完成 | [結論核心摘要_作業區貼文.md](結論核心摘要_作業區貼文.md) |
 | 作業區說明圖片 | 完成 | [HW3_作業區說明圖.png](HW3_作業區說明圖.png)，16:9 PNG |
+| 互動式專案流程圖 | 完成 | [HW3_專案流程圖.html](HW3_專案流程圖.html)；5 個可切換章節，節點含核心說明；瀏覽器尺寸檢查通過 |
 | 指令、退出碼、失敗重試與判讀 | 完成 | [process-log.md](../lab-notes/process-log.md)、[command-logs](../evidence/command-logs/) |
 | 掃描原始資料與修補差異 | 完成 | [evidence](../evidence/)、[diff-review.md](../lab-notes/diff-review.md) |
 | 3001 本機可用 | 已確認 | 2026-12-15 本機 GET `/` 回 HTTP 200；使用者亦確認可連線 |
