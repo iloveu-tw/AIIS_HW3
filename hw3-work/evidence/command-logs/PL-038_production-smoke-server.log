@@ -1,0 +1,9 @@
+
+> taiwan-weather-gis@0.1.0 start
+> next start -p 3001
+
+▲ Next.js 16.5.1
+- Local:         http://localhost:3001
+- Network:       http://192.168.213.63:3001
+✓ Ready in 108ms
+✓ Running next.config.ts took 82ms

@@ -1,0 +1,33 @@
+# HW3 ZAP passive-only plan. The only target requests are the two GETs below.
+# No spider, activeScan, authentication, redirect discovery, or external URL is configured.
+env:
+  contexts:
+    - name: hw3-local-3001
+      urls:
+        - http://127.0.0.1:3001
+      includePaths:
+        - ^http://127\.0\.0\.1:3001/(?:$|api/weather$)
+jobs:
+  - type: requestor
+    requests:
+      - name: home
+        url: http://127.0.0.1:3001/
+        method: GET
+        responseCode: 200
+      - name: weather-api
+        url: http://127.0.0.1:3001/api/weather
+        method: GET
+        responseCode: 200
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 2
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: ../evidence/scan-before
+      reportFile: PL-013_zap-passive.json
+      reportTitle: HW3 localhost 3001 passive baseline
+      reportDescription: Two local read-only GET requests; no spider or active scan.
+      displayReport: false
+    sites:
+      - http://127.0.0.1:3001

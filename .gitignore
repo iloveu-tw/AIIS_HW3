@@ -8,6 +8,7 @@ __pycache__/
 *.py[cod]
 .venv/
 node_modules/
+hw3-work/evidence/raw-local/
 
 # Personal class schedule; not part of the HW3 deliverables.
 今晚課堂確認清單-*.md

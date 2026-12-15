@@ -1,0 +1,37 @@
+
+> taiwan-weather-gis@0.1.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# node:internal/modules/esm/get_format:219
+#   throw new ERR_UNKNOWN_FILE_EXTENSION(ext, filepath);
+#         ^
+# TypeError [ERR_UNKNOWN_FILE_EXTENSION]: Unknown file extension ".ts" for /Users/summer/NCHU_project/AIIS_L03/taiwan-weather-site/lib/weather-map-scale.ts
+#     at Object.getFileProtocolModuleFormat [as file:] (node:internal/modules/esm/get_format:219:9)
+#     at defaultGetFormat (node:internal/modules/esm/get_format:245:36)
+#     at defaultLoad (node:internal/modules/esm/load:120:22)
+#     at async ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:580:32) {
+#   code: 'ERR_UNKNOWN_FILE_EXTENSION'
+# }
+# Node.js v22.16.0
+# Subtest: tests/weather-core.test.mjs
+not ok 1 - tests/weather-core.test.mjs
+  ---
+  duration_ms: 36.675292
+  type: 'test'
+  location: '/Users/summer/NCHU_project/AIIS_L03/taiwan-weather-site/tests/weather-core.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 42.292542

@@ -1,0 +1,19 @@
+PL-004 服務複核（2026-12-15，Asia/Taipei；精確時刻未另存）
+
+工作目錄：AIIS_HW3
+指令 1（受限沙箱）：
+  curl --silent --output /dev/null --write-out 'GET / HTTP %{http_code}\n' --max-time 8 http://127.0.0.1:3001/
+stdout: GET / HTTP 000
+exit code: 7
+
+指令 2：
+  lsof -nP -iTCP:3001 -sTCP:LISTEN
+stdout: node PID 60662, TCP *:3001 (LISTEN)
+exit code: 0
+
+指令 3（允許本機網路連線）：
+  curl --silent --output /dev/null --write-out 'GET / HTTP %{http_code}\n' --max-time 10 http://127.0.0.1:3001/
+stdout: GET / HTTP 200
+exit code: 0
+
+解讀：服務持續監聽且首頁可用。此紀錄不是弱點掃描結果。

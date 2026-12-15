@@ -1,0 +1,148 @@
+Warning: The following taps are not trusted:
+  jandedobbeleer/oh-my-posh
+  powershell/tap
+
+Homebrew is currently ignoring formulae, casks and commands
+from these taps because tap trust is required.
+Prefer trusting only the specific formulae, casks or commands you need.
+Trust installed formulae from these taps with:
+  brew trust --formula jandedobbeleer/oh-my-posh/oh-my-posh
+  brew trust --formula powershell/tap/powershell-lts
+Trust other specific casks and commands with:
+  brew trust --cask <user>/<tap>/<cask>
+  brew trust --command <user>/<tap>/<command>
+Whole-tap trust is broader and includes all current and future formulae,
+casks and commands from the listed taps. Trust whole taps with:
+  brew trust jandedobbeleer/oh-my-posh powershell/tap
+Untap them with:
+  brew untap jandedobbeleer/oh-my-posh powershell/tap
+For more information, see:
+  https://docs.brew.sh/Tap-Trust
+
+==> Downloading bottle manifests
+✔︎ Bottle Manifest semgrep (1.189.0)
+==> Would install 1 formula:
+semgrep 1.189.0 (55MB)
+==> Would install 13 dependencies for semgrep:
+certifi       2026.11.20
+pycparser     3.12
+cffi          2.1.1_1
+openssl@4     4.1.1
+cryptography  51.0.1
+dwarfutils    2.3.4
+libev         4.33
+pydantic      2.14.4
+mpdecimal     4.0.1
+sqlite        3.55.0
+python@3.15   3.15.3
+rpds-py       2026.9.1_1
+tree-sitter   0.27.3
+==> Would upgrade 6 dependencies for semgrep:
+ca-certificates  2026-08-13 -> 2026-12-03
+pcre2            10.48      -> 10.49
+readline         8.3.3      -> 8.3.6
+xz               5.8.4      -> 5.8.5
+lz4              1.10.0     -> 1.11.1
+zstd             1.5.7_1    -> 1.6.0
+==> Fetching downloads for: semgrep
+✔︎ Bottle Manifest ca-certificates (2026-12-03)
+✔︎ Bottle Manifest certifi (2026.11.20)
+✔︎ Bottle Manifest cffi (2.1.1_1)
+✔︎ Bottle Manifest pycparser (3.12)
+✔︎ Bottle Manifest openssl@4 (4.1.1)
+✔︎ Bottle Manifest cryptography (51.0.1)
+✔︎ Bottle Manifest dwarfutils (2.3.4)
+✔︎ Bottle Manifest libev (4.33)
+✔︎ Bottle Manifest pcre2 (10.49)
+✔︎ Bottle Manifest pydantic (2.14.4)
+✔︎ Bottle Manifest mpdecimal (4.0.1)
+✔︎ Bottle Manifest readline (8.3.6)
+✔︎ Bottle Manifest sqlite (3.55.0)
+✔︎ Bottle Manifest xz (5.8.5)
+✔︎ Bottle Manifest lz4 (1.11.1)
+✔︎ Bottle Manifest zstd (1.6.0)
+✔︎ Bottle Manifest python@3.15 (3.15.3)
+✔︎ Bottle Manifest rpds-py (2026.9.1_1)
+✔︎ Bottle certifi (2026.11.20)
+✔︎ Bottle Manifest tree-sitter (0.27.3)
+✔︎ Bottle pycparser (3.12)
+✔︎ Bottle cffi (2.1.1_1)
+✔︎ Bottle libev (4.33)
+✔︎ Bottle cryptography (51.0.1)
+✔︎ Bottle mpdecimal (4.0.1)
+✔︎ Bottle pcre2 (10.49)
+✔︎ Bottle dwarfutils (2.3.4)
+✔︎ Bottle sqlite (3.55.0)
+✔︎ Bottle xz (5.8.5)
+✔︎ Bottle readline (8.3.6)
+✔︎ Bottle lz4 (1.11.1)
+✔︎ Bottle rpds-py (2026.9.1_1)
+✔︎ Bottle ca-certificates (2026-12-03)
+✔︎ Bottle tree-sitter (0.27.3)
+✔︎ Bottle zstd (1.6.0)
+✔︎ Bottle pydantic (2.14.4)
+✔︎ Bottle python@3.15 (3.15.3)
+✔︎ Bottle semgrep (1.189.0)
+✔︎ Bottle openssl@4 (4.1.1)
+==> Installing dependencies for semgrep: ca-certificates, certifi, pycparser, cffi, openssl@4, cryptography, dwarfutils, libev, pcre2, pydantic, mpdecimal, readline, sqlite, xz, lz4, zstd, python@3.15, rpds-py and tree-sitter
+==> Upgrading semgrep dependency: ca-certificates (2026-08-13 -> 2026-12-03)
+==> Pouring ca-certificates--2026-12-03.all.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/ca-certificates/2026-12-03: 5 files, 186.2KB
+==> Installing semgrep dependency: certifi (2026.11.20)
+==> Pouring certifi--2026.11.20.all.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/certifi/2026.11.20: 70 files, 26.1KB
+==> Installing semgrep dependency: pycparser (3.12)
+==> Pouring pycparser--3.12.all.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/pycparser/3.12: 96 files, 333.2KB
+==> Installing semgrep dependency: cffi (2.1.1_1)
+==> Pouring cffi--2.1.1_1.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/cffi/2.1.1_1: 71 files, 1.2MB
+==> Installing semgrep dependency: openssl@4 (4.1.1)
+==> Pouring openssl@4--4.1.1.arm64_golden_gate.bottle.tar.gz
+Unlinking /opt/homebrew/Cellar/openssl@3/3.6.4... 6570 symlinks removed.
+🍺  /opt/homebrew/Cellar/openssl@4/4.1.1: 6,873 files, 24.7MB
+==> Installing semgrep dependency: cryptography (51.0.1)
+==> Pouring cryptography--51.0.1.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/cryptography/51.0.1: 250 files, 14.4MB
+==> Installing semgrep dependency: dwarfutils (2.3.4)
+==> Pouring dwarfutils--2.3.4.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/dwarfutils/2.3.4: 18 files, 4.3MB
+==> Installing semgrep dependency: libev (4.33)
+==> Pouring libev--4.33.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libev/4.33: 13 files, 500KB
+==> Upgrading semgrep dependency: pcre2 (10.48 -> 10.49)
+==> Pouring pcre2--10.49.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/pcre2/10.49: 245 files, 7.3MB
+==> Installing semgrep dependency: pydantic (2.14.4)
+==> Pouring pydantic--2.14.4.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/pydantic/2.14.4: 304 files, 15MB
+==> Installing semgrep dependency: mpdecimal (4.0.1)
+==> Pouring mpdecimal--4.0.1.arm64_golden_gate.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/mpdecimal/4.0.1: 22 files, 627.4KB
+==> Upgrading semgrep dependency: readline (8.3.3 -> 8.3.6)
+==> Pouring readline--8.3.6.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/readline/8.3.6: 56 files, 2.6MB
+==> Installing semgrep dependency: sqlite (3.55.0)
+==> Pouring sqlite--3.55.0.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/sqlite/3.55.0: 13 files, 4.2MB
+==> Upgrading semgrep dependency: xz (5.8.4 -> 5.8.5)
+==> Pouring xz--5.8.5.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/xz/5.8.5: 96 files, 2.7MB
+==> Upgrading semgrep dependency: lz4 (1.10.0 -> 1.11.1)
+==> Pouring lz4--1.11.1.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/lz4/1.11.1: 28 files, 835.7KB
+==> Upgrading semgrep dependency: zstd (1.5.7_1 -> 1.6.0)
+==> Pouring zstd--1.6.0.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/zstd/1.6.0: 35 files, 2.7MB
+==> Installing semgrep dependency: python@3.15 (3.15.3)
+==> Pouring python@3.15--3.15.3.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/python@3.15/3.15.3: 4,032 files, 80.3MB
+==> Installing semgrep dependency: rpds-py (2026.9.1_1)
+==> Pouring rpds-py--2026.9.1_1.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/rpds-py/2026.9.1_1: 25 files, 2MB
+==> Installing semgrep dependency: tree-sitter (0.27.3)
+==> Pouring tree-sitter--0.27.3.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/tree-sitter/0.27.3: 11 files, 525.8KB
+==> Installing semgrep
+==> Pouring semgrep--1.189.0.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/semgrep/1.189.0: 2,480 files, 242.8MB

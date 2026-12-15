@@ -1,0 +1,24 @@
+
+> taiwan-weather-gis@0.1.0 test
+> node --test tests/*.test.mjs
+
+(node:76699) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/summer/NCHU_project/AIIS_L03/taiwan-weather-site/lib/weather-validation.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/summer/NCHU_project/AIIS_L03/taiwan-weather-site/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ CWA 正規化會轉換缺測值並保留縣市與鄉鎮 (1.191458ms)
+✔ 空回應與低筆數快照會在寫入前遭拒絕 (0.2645ms)
+✔ 重複站號、異常座標與過期時間會遭拒絕 (0.81525ms)
+✔ 有效快照及 120 分鐘新鮮度邊界通過 (0.453917ms)
+✔ 統計摘要忽略缺測值並正確計算極值與平均 (0.170667ms)
+✔ 搜尋、縣市精確篩選、排序與分頁可重複驗證 (0.952458ms)
+✔ 共用 GIS 篩選同時支援站名、站號與縣市 (0.126542ms)
+✔ 地圖氣溫與雨量色階在所有邊界值保持一致 (0.091709ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 103.908833

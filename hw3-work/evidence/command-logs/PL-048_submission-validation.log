@@ -1,0 +1,13 @@
+Markdown relative links: 57 missing: []
+PDF pages: 5 image occurrences: 2
+PDF text contains '安全掃描與修補報告' True
+PDF text contains '12 筆' True
+PDF text contains '0 筆' True
+PDF text contains 'unsafe-inline' True
+PDF text contains '八、功能驗收、限制與結論' True
+PDF literal bold delimiters: 0
+curl: (7) Failed to connect to 127.0.0.1 port 3001 after 0 ms: Couldn't connect to server
+GET / HTTP 000
+Sandbox limitation: curl to 127.0.0.1:3001 exit 7 despite lsof showing PID 77529 LISTEN.
+Approved unsandboxed read-only curl to 127.0.0.1:3001: exit 0; GET / HTTP 200.
+git diff --check: exit 0.

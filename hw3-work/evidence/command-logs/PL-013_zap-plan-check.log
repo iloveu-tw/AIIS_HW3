@@ -1,0 +1,9 @@
+Found Java version 17.0.21.1
+Available memory: 16384 MB
+Using JVM args: -Xmx4096m
+299 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to /Users/summer/Library/Application Support/ZAP/config.xml
+365 [main] INFO  org.parosproxy.paros.Constant - Creating directory /Users/summer/Library/Application Support/ZAP/session
+365 [main] INFO  org.parosproxy.paros.Constant - Creating directory /Users/summer/Library/Application Support/ZAP/dirbuster
+365 [main] INFO  org.parosproxy.paros.Constant - Creating directory /Users/summer/Library/Application Support/ZAP/fuzzers
+366 [main] INFO  org.parosproxy.paros.Constant - Creating directory /Users/summer/Library/Application Support/ZAP/plugin
+Cannot access file: /Applications/ZAP.app/Contents/Java/hw3-work/lab-notes/zap-passive-local3001.yaml

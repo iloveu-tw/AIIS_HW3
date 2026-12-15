@@ -9,7 +9,9 @@
 
 ## 作業進度
 
-目前完成作業要求、課堂 PDF 與既有網站架構的規劃，規劃與教材已備份至本 GitHub 倉庫；尚未安裝掃描工具、執行弱點掃描、修補或產出最終交件報告。各階段的實際結果以 `hw3-work/` 中的證據與最終報告為準，不以規劃內容代替實測結論。
+已完成本機 3001 的基準確認、ZAP 被動初掃、Semgrep／npm 公告檢查、網站修補、同條件重掃與功能驗收。原始四種 ZAP 標頭告警消失，正式模式仍有兩種 CSP 強度告警；完整結果與限制見[最終 Markdown 報告](./hw3-work/submission/final-security-report.md)及[內嵌圖表的 PDF](./hw3-work/submission/final-security-report.pdf)。本機報告與證據是否已備份至 GitHub，須以遠端 commit 核對，不以此進度敘述代替。
+
+作業區可直接使用[結論核心摘要](./hw3-work/submission/結論核心摘要_作業區貼文.md)及[說明圖片](./hw3-work/submission/HW3_作業區說明圖.png)。
 
 ## 目錄
 
@@ -28,12 +30,14 @@ AIIS_HW3/
 ├── Hands-On-Artificial-Intelligence-for-Cybersecurity-master/
 ├── Hands-On-Artificial-Intelligence-for-Cybersecurity-master-20261207T114401Z-1-001.zip
 └── hw3-work/
-    ├── lab-notes/       # 架構、需求、告警判讀、差異與驗收紀錄
-    ├── evidence/        # 基準、初掃、重掃與測試原始證據
+    ├── lab-notes/       # 全程 process-log、架構、判讀、差異與驗收紀錄
+    ├── evidence/        # 基準、完整指令 logs、初掃、重掃與前後視覺證據
     └── submission/      # 最終報告與交件核對
 ```
 
 完整的步驟、Lab 01–18 對照、驗收標準、工具候選、停止條件與 GitHub 備份流程見 [HW3 完整執行計畫](./HW3_完整執行計畫.md)。計畫已與 [Gemini Notebook 整理的 Lab 總表](./aiis-hw3-labs-table.md)交叉核對；[初版執行規劃](./HW3_天氣網站安全掃描與修補_執行規劃.md)保留規劃形成過程。工作產出依 `SCAN → PROPOSE → FIX → RE-SCAN → VERIFY` 建立證據鏈。
+
+每個階段的實際指令、退出碼、完整 log 與重點摘要收錄於[全程執行紀錄](./hw3-work/lab-notes/process-log.md)及其連結的證據檔；最終報告以可追溯的表格、HTTP 差異與工具結果圖表呈現成果。修補前沒有同條件的完整頁面截圖，報告已明示此限制。
 
 課堂口述中與 Whitepaper、HW3 有關的內容，見 [2026-12-07 上課錄音重點整理](./hw3-work/lab-notes/20261207_上課錄音_Whitepaper與HW3重點整理.md)。
 

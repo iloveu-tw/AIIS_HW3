@@ -1,0 +1,24 @@
+
+> taiwan-weather-gis@0.1.0 dev
+> next dev -p 3001
+
+▲ Next.js 16.5.1 (Turbopack)
+- Local:         http://localhost:3001
+- Network:       http://192.168.213.63:3001
+- Environments: .env.local, .env
+✓ Ready in 282ms
+✓ Running next.config.ts took 1183ms
+
+✓ Generated AGENTS.md for AI agents. Set `agentRules: false` in next.config to disable.
+✓ Generated upgrade instructions in AGENTS.md. Set `experimental.agentUpgrade: false` in next.config to disable.
+ GET /api/weather 200 in 611ms (next.js: 56ms, application-code: 556ms)
+ GET / 200 in 205ms (next.js: 111ms, application-code: 94ms)
+ GET / 200 in 27ms (next.js: 2ms, application-code: 25ms)
+ GET / 200 in 25ms (next.js: 0.7ms, application-code: 24ms)
+ GET /api/weather 200 in 596ms (next.js: 1.5ms, application-code: 594ms)
+ GET /api/weather 200 in 587ms (next.js: 0.9ms, application-code: 586ms)
+ GET / 200 in 39ms (next.js: 2.0ms, application-code: 37ms)
+ GET /api/weather 200 in 519ms (next.js: 0.9ms, application-code: 518ms)
+ GET / 200 in 28ms (next.js: 3ms, application-code: 26ms)
+ GET /api/weather 200 in 574ms (next.js: 2ms, application-code: 572ms)
+ GET /api/weather 200 in 694ms (next.js: 0.5ms, application-code: 694ms)

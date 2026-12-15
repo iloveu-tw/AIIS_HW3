@@ -1,0 +1,11 @@
+PDF tool setup attempts (2026-12-15, cwd AIIS_HW3)
+
+Command: uv venv .venv && UV_CACHE_DIR=/private/tmp/hw3-uv-cache uv pip install --python .venv/bin/python weasyprint
+Exit code: 2
+Output: Failed to initialize cache at /Users/summer/.cache/uv; Operation not permitted.
+
+Command: UV_CACHE_DIR=/private/tmp/hw3-uv-cache uv venv .venv && UV_CACHE_DIR=/private/tmp/hw3-uv-cache uv pip install --python .venv/bin/python weasyprint
+Exit code: 2
+Output: virtual environment created; PyPI request retried three times and failed DNS lookup for pypi.org.
+
+Resolution: Used already installed mistune 3.3.4 and PyMuPDF 1.26.3. No website package or dependency was changed for PDF generation. The terminal's detailed output for both failed attempts was preserved in the task conversation; this file records the commands, exit codes and error summaries.

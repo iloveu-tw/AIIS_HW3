@@ -1,0 +1,28 @@
+Found Java version 17.0.21.1
+Available memory: 16384 MB
+Using JVM args: -Xmx4096m
+Job requestor set name = home
+Job requestor set url = http://127.0.0.1:3001/
+Job requestor set method = GET
+Job requestor set responseCode = 200
+Job requestor set name = weather-api
+Job requestor set url = http://127.0.0.1:3001/api/weather
+Job requestor set method = GET
+Job requestor set responseCode = 200
+Job passiveScan-wait set maxDuration = 2
+Job report set template = traditional-json
+Job report set reportDir = ../evidence/scan-before
+Job report set reportFile = PL-013_zap-passive.json
+Job report set reportTitle = HW3 localhost 3001 passive baseline
+Job report set reportDescription = Two local read-only GET requests; no spider or active scan.
+Job report set displayReport = false
+Job requestor started
+Job requestor requesting URL http://127.0.0.1:3001/
+Job requestor requesting URL http://127.0.0.1:3001/api/weather
+Job requestor finished, time taken: 00:00:00
+Job passiveScan-wait started
+Job passiveScan-wait finished, time taken: 00:00:02
+Job report started
+Job report generated report /Users/summer/在職專班/中興大學碩專班課程整理/1_人工智慧與資訊安全/AIIS_HW3/hw3-work/lab-notes/../evidence/scan-before/PL-013_zap-passive.json
+Job report finished, time taken: 00:00:00
+Automation plan succeeded!

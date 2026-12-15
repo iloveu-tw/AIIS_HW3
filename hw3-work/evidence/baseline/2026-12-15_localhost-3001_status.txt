@@ -1,0 +1,19 @@
+HW3 localhost:3001 服務狀態紀錄
+日期：2026-12-15（Asia/Taipei；精確時刻未另存）
+標的：/Users/summer/NCHU_project/AIIS_L03/taiwan-weather-site
+
+啟動前：
+  curl http://127.0.0.1:3001/ -> connection failed, HTTP 000
+  curl http://127.0.0.1:3001/api/weather -> connection failed, HTTP 000
+
+啟動動作：
+  npm run dev -- -p 3001
+  Next.js 16.3.5 (Turbopack)
+  Local: http://localhost:3001
+  Ready in 332ms
+
+啟動後：
+  首頁 GET /：HTTP 200
+  氣象 API GET /api/weather：HTTP 200
+
+解讀：僅確認本機開發伺服器與公開 API 可連線。未執行弱點掃描，不能視為安全驗收。

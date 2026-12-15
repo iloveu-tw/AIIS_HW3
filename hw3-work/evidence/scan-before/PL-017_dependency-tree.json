@@ -1,0 +1,61 @@
+{
+  "version": "0.1.0",
+  "name": "taiwan-weather-gis",
+  "dependencies": {
+    "eslint-config-next": {
+      "version": "16.3.5",
+      "resolved": "https://registry.npmjs.org/eslint-config-next/-/eslint-config-next-16.3.5.tgz",
+      "overridden": false,
+      "dependencies": {
+        "eslint-plugin-react-hooks": {
+          "version": "7.1.1",
+          "resolved": "https://registry.npmjs.org/eslint-plugin-react-hooks/-/eslint-plugin-react-hooks-7.1.1.tgz",
+          "overridden": false,
+          "dependencies": {
+            "zod": {
+              "version": "4.6.5",
+              "resolved": "https://registry.npmjs.org/zod/-/zod-4.6.5.tgz",
+              "overridden": false
+            }
+          }
+        }
+      }
+    },
+    "eslint": {
+      "version": "9.39.5",
+      "resolved": "https://registry.npmjs.org/eslint/-/eslint-9.39.5.tgz",
+      "overridden": false,
+      "dependencies": {
+        "cross-spawn": {
+          "version": "7.0.6",
+          "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+          "overridden": false
+        }
+      }
+    },
+    "next": {
+      "version": "16.3.5",
+      "resolved": "https://registry.npmjs.org/next/-/next-16.3.5.tgz",
+      "overridden": false,
+      "dependencies": {
+        "postcss": {
+          "version": "8.5.23",
+          "resolved": "https://registry.npmjs.org/postcss/-/postcss-8.5.23.tgz",
+          "overridden": false,
+          "dependencies": {
+            "source-map-js": {
+              "version": "1.2.1",
+              "resolved": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.1.tgz",
+              "overridden": false
+            }
+          }
+        },
+        "sharp": {
+          "version": "0.35.4",
+          "resolved": "https://registry.npmjs.org/sharp/-/sharp-0.35.4.tgz",
+          "overridden": false
+        }
+      }
+    }
+  }
+}
