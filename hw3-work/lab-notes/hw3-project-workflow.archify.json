@@ -14,7 +14,7 @@
       {
         "id": "scan-triage",
         "label": "02 初掃與判讀",
-        "focus": ["scan", "triage"],
+        "focus": ["scan_review"],
         "note": "保存 ZAP、Semgrep、npm 原始輸出；區分告警、套件公告與已確認的設定缺口。"
       },
       {
@@ -26,7 +26,7 @@
       {
         "id": "verify-residual",
         "label": "04 驗收與剩餘風險",
-        "focus": ["verify", "residual"],
+        "focus": ["verify"],
         "note": "測試 8/8 通過；正式模式仍有兩種 CSP unsafe-inline 強度告警。"
       },
       {
@@ -38,28 +38,23 @@
     ]
   },
   "lanes": [
-    { "id": "execution", "label": "界定、掃描、修補與驗收" },
-    { "id": "delivery", "label": "交付與剩餘風險" }
+    { "id": "execution", "label": "HW3 執行主流程" }
   ],
-  "mainPath": ["scope", "scan", "triage", "fix", "rescan", "verify", "report_backup"],
+  "mainPath": ["scope", "scan_review", "fix", "rescan", "verify", "report_backup"],
   "nodes": [
-    { "id": "scope", "lane": "execution", "col": 0, "type": "security", "label": "範圍與基準", "sublabel": "3001／版本／HTTP 標頭", "tag": "PL-001–007" },
-    { "id": "scan", "lane": "execution", "col": 1, "type": "security", "label": "安全初掃", "sublabel": "ZAP／Semgrep／npm", "tag": "PL-008–018" },
-    { "id": "triage", "lane": "execution", "col": 2, "type": "backend", "label": "人工判讀", "sublabel": "確認缺口與公告", "tag": "R01–R07" },
-    { "id": "fix", "lane": "execution", "col": 3, "type": "backend", "label": "最小修補", "sublabel": "安全標頭與依賴", "tag": "F-01–06" },
-    { "id": "rescan", "lane": "execution", "col": 4, "type": "security", "label": "同條件重掃", "sublabel": "兩個 GET 與原規則", "tag": "PL-025–029" },
-    { "id": "verify", "lane": "execution", "col": 5, "type": "frontend", "label": "功能驗收", "sublabel": "測試 8/8；建置通過", "tag": "PL-030–041" },
-    { "id": "report_backup", "lane": "delivery", "col": 5, "type": "cloud", "label": "報告與備份", "sublabel": "圖表／logs／GitHub", "tag": "PL-042–050" },
-    { "id": "residual", "lane": "delivery", "col": 4, "type": "security", "label": "CSP 待強化", "sublabel": "正式模式 2 項告警", "tag": "unsafe-inline" }
+    { "id": "scope", "lane": "execution", "col": 0, "type": "security", "label": "範圍與基準", "sublabel": "僅 3001／留存標頭", "tag": "PL-001–007" },
+    { "id": "scan_review", "lane": "execution", "col": 1, "type": "security", "label": "初掃與判讀", "sublabel": "工具輸出／人工核實", "tag": "PL-008–018" },
+    { "id": "fix", "lane": "execution", "col": 2, "type": "backend", "label": "最小修補", "sublabel": "安全標頭與依賴", "tag": "F-01–06" },
+    { "id": "rescan", "lane": "execution", "col": 3, "type": "security", "label": "同條件重掃", "sublabel": "兩個 GET／原規則", "tag": "PL-025–029" },
+    { "id": "verify", "lane": "execution", "col": 4, "type": "frontend", "label": "功能驗收", "sublabel": "8/8 通過／CSP 2 項", "tag": "PL-030–041" },
+    { "id": "report_backup", "lane": "execution", "col": 5, "type": "cloud", "label": "報告與備份", "sublabel": "圖表／logs／GitHub", "tag": "PL-042–050" }
   ],
   "edges": [
-    { "from": "scope", "to": "scan", "role": "main" },
-    { "from": "scan", "to": "triage", "role": "main", "label": "告警需判讀" },
-    { "from": "triage", "to": "fix", "role": "main" },
+    { "from": "scope", "to": "scan_review", "role": "main" },
+    { "from": "scan_review", "to": "fix", "role": "main", "label": "核實後修補" },
     { "from": "fix", "to": "rescan", "role": "main", "label": "同條件驗證" },
     { "from": "rescan", "to": "verify", "role": "main" },
-    { "from": "verify", "to": "report_backup", "role": "main" },
-    { "from": "rescan", "to": "residual", "role": "branch", "variant": "security", "label": "保留剩餘風險" }
+    { "from": "verify", "to": "report_backup", "role": "main" }
   ],
   "cards": [
     {

@@ -166,3 +166,10 @@
 - 精簡相鄰步驟後，最終圖面為八節點、兩泳道、五個可切換章節，保留獨立的 CSP 剩餘風險節點。最終 `validate` 退出碼 0，9/9 showcase checks、0 錯誤與 0 警告；`deliver` 退出碼 0，產生[獨立 HTML](../submission/HW3_專案流程圖.html)。規格 SHA-256：`b6f58d0680044aeca083e36dce9ebb11d53289bd18cdd89370d3b683c0779111`；HTML SHA-256：`064a5842d54484c98bf40f3feb745917d6051fc4fb99ff7ebbe44484b36d1e8f`。
 - 最終 `visual-check` 在本機 Chrome 退出碼 0；1440×900、1600×1000、1920×1080、2048×1320 均無水平或垂直溢出，明／暗主題共四張截圖已產生；[JSON 回執](../evidence/command-logs/PL-051_archify-visual-check.json)、[最後一次驗證回執](../evidence/command-logs/PL-051_archify-final-validate.json)及[檢視頁](../submission/HW3_專案流程圖.visual-check.html)可核對。人工檢視截圖，節點、箭頭、章節列及結論卡未見重疊；規格與 HTML 雜湊也和交付回執一致。
 - 直接透過電腦操作工具開啟本機 `file://` HTML 時，瀏覽器安全政策禁止該協定及任何替代繞過，因此未能實際點擊輪播按鈕；五個章節標籤顯示於 HTML 首屏，核心說明已寫入規格，互動手感仍待使用者開啟檔案檢視。archify 內建 Viewer UI 與 HTML 語系對繁體中文採英文 fallback，圖面文字仍為繁體中文。
+
+## PL-052｜單一路徑修正與作業區 PNG
+
+- 日期：2026-12-15（Asia/Taipei）；使用者指出上一版上下兩條泳道看起來像兩張圖。將相鄰的「初掃／判讀」併成一節，將 CSP 兩項剩餘告警放在驗收節點與下方結論卡；主圖改成單一路徑六節點，保留五個引導章節與各節核心說明。舊版驗證回執作為修正歷史保留，交件以本段版本為準。
+- [最終 JSON 規格](hw3-project-workflow.archify.json)再次通過 `validate workflow ... --quality showcase --json`，9/9 artifact checks、0 錯誤及 0 警告；[最終驗證回執](../evidence/command-logs/PL-052_archify-final-validate.json)。`deliver` 退出碼 0，重建[單一路徑 HTML](../submission/HW3_專案流程圖.html)。規格 SHA-256：`c4d3ae4b2b8539b97d390954f1df87939c3aa4a577836132073c1dec196521af`；HTML SHA-256：`1b5043320a80e33467519eb90bc91863afd1d06f45faa103f0fc8451614da52e`。
+- 本機 Chrome 的 `visual-check` 退出碼 0；1440×900、1600×1000、1920×1080、2048×1320 四種尺寸均無頁面溢出，明暗主題截圖與 HTML 雜湊相符；[最新版回執](../evidence/command-logs/PL-052_archify-visual-check.json)。目視確認主流程只有一條橫向路徑；在大螢幕仍可見較多下方留白，因 archify 的兩輪修正上限而保留此限制。
+- 將最新版 1440×900 明色模式的自動瀏覽器截圖複製為[作業區 PNG](../submission/HW3_專案流程圖_作業區.png)，原始像素與[檢查截圖](../submission/HW3_專案流程圖.visual-check.1440x900.light.png)完全相同，並非另繪的流程。該 PNG 包含操作列與結論卡，作為可直接貼作業區的靜態預覽；HTML 才提供章節輪播。
