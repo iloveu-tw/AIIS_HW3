@@ -1,9 +1,11 @@
 # AIIS HW3｜台灣氣象網站安全掃描與修補報告
 
-**作業標的：** 既有 `taiwan-weather-site`，本機 `http://localhost:3001`<br>
-**執行日期：** 2026 年 12 月 15 日（Asia/Taipei）<br>
-**網站修補分支：** `codex/hw3-security`；基準 commit `6f532b8f0d4215a522e47fd3ae88f051bd734e10`<br>
-**執行環境：** macOS、Next.js 16.3.5 → 16.5.1、Node.js 24.21.0（驗收）、ZAP 2.17.1、Semgrep 1.189.0
+- **作業標的：** 既有 `taiwan-weather-site`，本機 `http://localhost:3001`
+- **網站原始碼 GitHub：** [iloveu-tw/0921_TW_weather_site](https://github.com/iloveu-tw/0921_TW_weather_site)
+- **Live Demo Site（未掃描）：** [taiwan-weather-site.vercel.app](https://taiwan-weather-site.vercel.app/)
+- **執行日期：** 2026 年 12 月 15 日（Asia/Taipei）
+- **網站修補分支：** `codex/hw3-security`；基準 commit `6f532b8f0d4215a522e47fd3ae88f051bd734e10`
+- **執行環境：** macOS、Next.js 16.3.5 → 16.5.1、Node.js 24.21.0（驗收）、ZAP 2.17.1、Semgrep 1.189.0
 
 > **判讀原則：** 掃描器告警、套件公告、已確認的設定缺口與已證實可利用漏洞是不同層次。本次確認了回應標頭的設定缺口，以及使用受公告影響的套件版本；沒有進行利用驗證，不能宣稱取得系統權限、資料外洩或網站已無弱點。
 
@@ -20,17 +22,17 @@
 | Semgrep 靜態掃描 | 0 筆 | 0 筆 | 限定 16 檔、210 條適用規則的結果 |
 | 既有功能測試 | 未於本次修補前重跑 | 8/8 通過 | 使用 Node.js 24；另保留 Node.js 22 首次失敗紀錄 |
 
-![HW3 安全改善摘要圖，含前後數據與 CSP 剩餘告警](./HW3_作業區說明圖.png)
-
-*摘要圖：另附同一張 PNG，可直接貼於作業區說明。*
+作業區另附[繁體中文安全改善摘要圖](./HW3_作業區說明圖.png)，可直接貼入文字說明區。
 
 ## 二、標的架構與掃描界線
 
 網站是 **Next.js／React／TypeScript**，公開首頁 `GET /` 由瀏覽器呼叫 `GET /api/weather`，伺服器以唯讀查詢取得 Neon PostgreSQL 的既有測站資料。`/api/refresh` 是帶 Bearer 授權的同步端點，會連到 CWA 並可能更新資料庫，因此本次只做原始碼審查，不送出有效授權請求。實際檔案及資料流見[架構紀錄](../lab-notes/architecture.md)。Whitepaper 中的 Flask、SQLite、FastAPI 是教學示例，沒有套用到此網站。
 
-**唯一動態掃描標的** 是本機 `127.0.0.1:3001`（與 `localhost:3001` 等價）。ZAP 計畫只指定 `GET /` 和 `GET /api/weather`，未配置 spider、active scan、其他本機埠或外部 URL。CWA、Neon、Vercel、Esri、OpenStreetMap 均不是掃描標的。`npm audit` 向套件登錄服務查詢公告，不屬於對外部網站的動態安全掃描。完整界線及版本見[scope.md](../lab-notes/scope.md)。
+**唯一動態掃描標的** 是本機 `127.0.0.1:3001`（與 `localhost:3001` 等價）。ZAP 計畫只指定 `GET /` 和 `GET /api/weather`，未配置 spider、active scan、其他本機埠或外部 URL。原專案的 [Live Demo Site](https://taiwan-weather-site.vercel.app/) 僅供讀者辨認網站，**未對其執行掃描或驗證**。CWA、Neon、Vercel、Esri、OpenStreetMap 均不是掃描標的。`npm audit` 向套件登錄服務查詢公告，不屬於對外部網站的動態安全掃描。完整界線及版本見[scope.md](../lab-notes/scope.md)。
 
 掃描前網站位於 `codex/p1-06-staging`、commit `6f532b8`，以 `npm run dev -- -p 3001` 啟動。原網站已有一份修改及三份未追蹤文件，均非本次產生；HW3 修補另建 `codex/hw3-security` 分支，沒有改動那些文件，也未合併或部署正式站。
+
+[天氣網站原始碼倉庫](https://github.com/iloveu-tw/0921_TW_weather_site)供查閱原專案；本次 `codex/hw3-security` 的安全修補仍是本機未提交差異，GitHub 網站倉庫目前不能作為修補已上傳的證據。修補內容以本作業倉庫的[原始 Diff](../evidence/verification/PL-029_security-change.diff)與本機驗收紀錄為準。
 
 ## 三、方法、工具與初掃
 
@@ -111,4 +113,5 @@ ZAP `10109 Modern Web Application` 是資訊提示，並非待修補漏洞。Sem
 - [全程指令與判定紀錄](../lab-notes/process-log.md)、[告警人工判讀](../lab-notes/review.md)、[修補差異審查](../lab-notes/diff-review.md)、[驗收證據](../lab-notes/test-evidence.md)。
 - 原始 JSON：`evidence/scan-before/`、`evidence/scan-after/`、`evidence/verification/`；完整命令輸出：`evidence/command-logs/`。PDF 內嵌圖 1 與本報告摘要，原始 log 檔另隨作業目錄保存。
 - 課堂文件：`AIIS_HW3.pdf`、`AIIS_Security_Whitepaper.pdf`、`20261207_上課錄音.txt`；與本網站的對照見專案根目錄 `HW3_完整執行計畫.md`。
+- 網站原始碼 GitHub：[iloveu-tw/0921_TW_weather_site](https://github.com/iloveu-tw/0921_TW_weather_site)；[Live Demo Site](https://taiwan-weather-site.vercel.app/)（未掃描）；HW3 報告與證據 GitHub：[iloveu-tw/AIIS_HW3](https://github.com/iloveu-tw/AIIS_HW3)。
 - [Next.js CSP 官方指南](https://nextjs.org/docs/app/guides/content-security-policy)、[ZAP CSP 告警說明](https://www.zaproxy.org/docs/alerts/10055/)、[ZAP 被動掃描說明](https://www.zaproxy.org/docs/desktop/start/features/pscan/)。

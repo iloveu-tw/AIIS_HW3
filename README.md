@@ -2,7 +2,8 @@
 
 ## 作業標的
 
-- 網站原始碼：本機既有的 `taiwan-weather-site` 專案。
+- 網站原始碼：本機既有的 `taiwan-weather-site` 專案；[GitHub 原始碼倉庫](https://github.com/iloveu-tw/0921_TW_weather_site)。HW3 安全修補分支目前仍為本機未提交差異。
+- [Live Demo Site](https://taiwan-weather-site.vercel.app/) 僅供辨認原網站，本作業未對其掃描或驗證。
 - 唯一允許的動態掃描目標：`http://localhost:3001`（或本機等價位址 `http://127.0.0.1:3001`）。
 - `localhost:3000` 是其他服務；正式站、CWA、Neon、地圖供應商及任何外部站台都不屬於掃描範圍。
 - GitHub 備份倉庫：[iloveu-tw/AIIS_HW3](https://github.com/iloveu-tw/AIIS_HW3)。

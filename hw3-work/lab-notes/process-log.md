@@ -140,7 +140,7 @@
 
 - 日期：2026-12-15（Asia/Taipei）；工作目錄：`AIIS_HW3`；不新增網站掃描或修補。
 - PL-046：`python3 hw3-work/lab-notes/render-submission-card.py`；退出碼 0。從已保存的 ZAP／npm JSON 產生 16:9 繁體中文[作業區圖片](../submission/HW3_作業區說明圖.png)，並人工檢視標籤與數值；[程式](render-submission-card.py)、[執行 log](../evidence/command-logs/PL-046_render-submission-card.log)。
-- 撰寫[完整 Markdown 報告](../submission/final-security-report.md)與[作業區結論摘要](../submission/結論核心摘要_作業區貼文.md)。報告包含修補項目、前後比較、指令及 log 摘要、CSP 剩餘風險與驗收限制，並內嵌作業區圖片及前後對照圖。
+- 撰寫[完整 Markdown 報告](../submission/final-security-report.md)與[作業區結論摘要](../submission/結論核心摘要_作業區貼文.md)。報告包含修補項目、前後比較、指令及 log 摘要、CSP 剩餘風險與驗收限制；最終 PDF 內嵌前後對照圖，作業區摘要圖片另附 PNG。
 - PDF 轉換原擬使用 WeasyPrint；在受限環境的 `uv venv` 首次因預設快取無寫入權而失敗，指定暫存快取後可建立 `.venv`，但 PyPI DNS 受限，無法安裝套件。[兩次嘗試的指令、退出碼與錯誤摘要](../evidence/command-logs/PL-047a_pdf-tool-attempts.log)已保存。改用本機既有 Mistune 3 與 PyMuPDF 1.26.3，未修改網站依賴；`python3 hw3-work/lab-notes/render-report-pdf.py` 退出碼 0，產生 5 頁[PDF](../submission/final-security-report.pdf)。[產製程式](render-report-pdf.py)、[執行 log](../evidence/command-logs/PL-047_render-report-pdf.log)。
 - PL-048：檢查 Markdown 的 57 個相對連結均可解析；PDF 共 5 頁、含兩個圖片資源，關鍵文字可抽取，無殘留 Markdown 粗體符號；`git diff --check` 退出碼 0。以 Poppler `pdftoppm` 轉出各頁供目視檢查，修正最後一節跨頁起點；[驗證 log](../evidence/command-logs/PL-048_submission-validation.log)。
 - 本機 3001 連線驗證：受限沙箱內 `curl` 退出碼 7，但 `lsof` 顯示 Node PID 77529 正在 LISTEN；經核准在沙箱外對 `127.0.0.1:3001` 唯讀 `GET /`，退出碼 0、HTTP 200，使用者亦確認瀏覽器可連線。前者是沙箱網路限制，不是網站停機。
@@ -152,3 +152,9 @@
 - `git commit -m 'Add HW3 local security report and evidence'`：退出碼 0；產生 `723b2cbc997031069c069313a327a724cae27e8b`，90 個檔案納入提交。
 - `git push origin main`：退出碼 0；遠端由 `7e8f7a2` 更新至 `723b2cb`。`git ls-remote origin refs/heads/main` 退出碼 0，回傳完整 commit `723b2cbc997031069c069313a327a724cae27e8b`。
 - 本段備份核對後補充的交件清單與過程紀錄，將再以後續 commit 備份；遠端最新 commit 以實際二次核對為準。
+
+## PL-050｜補入網站 GitHub 與 Live Demo 連結
+
+- 日期：2026-12-15（Asia/Taipei）；根據使用者補充，以本機天氣網站倉庫 `git remote -v` 核對原始碼網址為 `https://github.com/iloveu-tw/0921_TW_weather_site.git`，報告改用可瀏覽的 GitHub 頁面連結。Live Demo Site 為使用者提供的 `https://taiwan-weather-site.vercel.app/`。
+- 在[完整報告](../submission/final-security-report.md)、[作業區摘要](../submission/結論核心摘要_作業區貼文.md)及 README 加入兩個連結，並明示 **Live Demo 未掃描、唯一動態掃描標的仍為本機 `localhost:3001`**。網站修補分支仍在本機未提交，沒有宣稱原始碼倉庫已包含修補。
+- 再執行 `python3 hw3-work/lab-notes/render-report-pdf.py`，產出 5 頁 PDF；核對 58 個 Markdown 相對連結均存在、PDF 內嵌前後對照圖、兩個外部連結可點擊且 PDF 可抽取「唯一動態掃描標的」及「未對其執行掃描或驗證」文字；[執行與驗證 log](../evidence/command-logs/PL-050_report-links-validation.log)。另以 Poppler 檢視首頁排版。
