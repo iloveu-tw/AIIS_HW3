@@ -10,6 +10,6 @@
 | 掃描原始資料與修補差異 | 完成 | [evidence](../evidence/)、[diff-review.md](../lab-notes/diff-review.md) |
 | 3001 本機可用 | 已確認 | 2026-12-15 本機 GET `/` 回 HTTP 200；使用者亦確認可連線 |
 | CSP 剩餘風險揭露 | 完成 | 正式模式尚有腳本與樣式 `unsafe-inline` 告警 |
-| GitHub 最終備份 | 待核對 | 以遠端 commit 與檔案清單為準 |
+| GitHub 最終備份 | 已核對 | `origin/main`：`723b2cbc997031069c069313a327a724cae27e8b`；交件文件與證據均在該 commit，未納入未關聯的 `Step prompt example.pdf` |
 
 修補前沒有可比對的完整頁面截圖；報告以同條件 HTTP 回應、ZAP 與 npm 原始資料呈現前後差異。沒有對任何外部站台執行動態掃描。

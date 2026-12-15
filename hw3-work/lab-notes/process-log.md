@@ -144,3 +144,11 @@
 - PDF 轉換原擬使用 WeasyPrint；在受限環境的 `uv venv` 首次因預設快取無寫入權而失敗，指定暫存快取後可建立 `.venv`，但 PyPI DNS 受限，無法安裝套件。[兩次嘗試的指令、退出碼與錯誤摘要](../evidence/command-logs/PL-047a_pdf-tool-attempts.log)已保存。改用本機既有 Mistune 3 與 PyMuPDF 1.26.3，未修改網站依賴；`python3 hw3-work/lab-notes/render-report-pdf.py` 退出碼 0，產生 5 頁[PDF](../submission/final-security-report.pdf)。[產製程式](render-report-pdf.py)、[執行 log](../evidence/command-logs/PL-047_render-report-pdf.log)。
 - PL-048：檢查 Markdown 的 57 個相對連結均可解析；PDF 共 5 頁、含兩個圖片資源，關鍵文字可抽取，無殘留 Markdown 粗體符號；`git diff --check` 退出碼 0。以 Poppler `pdftoppm` 轉出各頁供目視檢查，修正最後一節跨頁起點；[驗證 log](../evidence/command-logs/PL-048_submission-validation.log)。
 - 本機 3001 連線驗證：受限沙箱內 `curl` 退出碼 7，但 `lsof` 顯示 Node PID 77529 正在 LISTEN；經核准在沙箱外對 `127.0.0.1:3001` 唯讀 `GET /`，退出碼 0、HTTP 200，使用者亦確認瀏覽器可連線。前者是沙箱網路限制，不是網站停機。
+
+## PL-049｜GitHub 備份核對
+
+- 日期：2026-12-15（Asia/Taipei）；倉庫：`AIIS_HW3` 的 `main`。先以檔案清單及常見秘密格式檢查擬上傳內容，未將無關的 `Step prompt example.pdf` 加入暫存區。
+- `git add .gitignore README.md HW3_完整執行計畫.md hw3-work`：只暫存本次計畫更新、報告、圖片、程式、原始證據與紀錄。原始 HTTP 標頭、工具 logs 與 SVG 本身含 CRLF 或尾端空白，`git diff --cached --check` 對這些原始證據回報空白格式；為保留原始性未改寫。另對手寫 Markdown 與程式做範圍內檢查，退出碼 0。
+- `git commit -m 'Add HW3 local security report and evidence'`：退出碼 0；產生 `723b2cbc997031069c069313a327a724cae27e8b`，90 個檔案納入提交。
+- `git push origin main`：退出碼 0；遠端由 `7e8f7a2` 更新至 `723b2cb`。`git ls-remote origin refs/heads/main` 退出碼 0，回傳完整 commit `723b2cbc997031069c069313a327a724cae27e8b`。
+- 本段備份核對後補充的交件清單與過程紀錄，將再以後續 commit 備份；遠端最新 commit 以實際二次核對為準。
