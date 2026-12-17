@@ -61,7 +61,7 @@ for fragment in (first, section_start + last):
 for number, page in enumerate(document, start=1):
     page.insert_text(
         (CONTENT.x0, PAGE.height - 25),
-        f"AIIS HW3  |  2026-12-15  |  {number}/{len(document)}",
+        f"AIIS HW3  |  2026-12-17  |  {number}/{len(document)}",
         fontsize=8,
         color=(0.38, 0.46, 0.55),
     )

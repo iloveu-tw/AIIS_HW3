@@ -173,3 +173,15 @@
 - [最終 JSON 規格](hw3-project-workflow.archify.json)再次通過 `validate workflow ... --quality showcase --json`，9/9 artifact checks、0 錯誤及 0 警告；[最終驗證回執](../evidence/command-logs/PL-052_archify-final-validate.json)。`deliver` 退出碼 0，重建[單一路徑 HTML](../submission/HW3_專案流程圖.html)。規格 SHA-256：`c4d3ae4b2b8539b97d390954f1df87939c3aa4a577836132073c1dec196521af`；HTML SHA-256：`1b5043320a80e33467519eb90bc91863afd1d06f45faa103f0fc8451614da52e`。
 - 本機 Chrome 的 `visual-check` 退出碼 0；1440×900、1600×1000、1920×1080、2048×1320 四種尺寸均無頁面溢出，明暗主題截圖與 HTML 雜湊相符；[最新版回執](../evidence/command-logs/PL-052_archify-visual-check.json)。目視確認主流程只有一條橫向路徑；在大螢幕仍可見較多下方留白，因 archify 的兩輪修正上限而保留此限制。
 - 將最新版 1440×900 明色模式的自動瀏覽器截圖複製為[作業區 PNG](../submission/HW3_專案流程圖_作業區.png)，原始像素與[檢查截圖](../submission/HW3_專案流程圖.visual-check.1440x900.light.png)完全相同，並非另繪的流程。該 PNG 包含操作列與結論卡，作為可直接貼作業區的靜態預覽；HTML 才提供章節輪播。
+
+## PL-053｜安全修補整合、GitHub 合併與 Vercel 狀態
+
+- 日期：2026-12-17（Asia/Taipei）。先確認原 `codex/hw3-security` 已推送為 `d391345`。因其基底與最新 `main` 分歧，建立隔離 worktree，從 `origin/main` 的 `a9b4594` 套用安全修補；與 `main` 相比僅變更 `next.config.ts`、`package.json`、`package-lock.json`，保留原工作目錄的未提交文件。
+- `npm ci` 新發現 `semver` 傳遞開發依賴一項中等風險公告；`npm audit fix --package-lock-only` 將受影響的 6.3.1／7.8.5 更新為 6.3.2／7.8.6，當日 `npm audit` 回報 0 筆。系統 Node 22 跑 `.ts` 測試首次失敗；改用 Node 24 後 8/8 通過，ESLint、TypeScript 與正式建置均通過。
+- 推送 `codex/hw3-security-main`，建立 [PR #8](https://github.com/iloveu-tw/0921_TW_weather_site/pull/8)；Vercel Preview 狀態為 `Ready`。本環境無法取得 Preview 瀏覽器畫面，HTTP 讀取亦逾時，故不宣稱已人工驗證 Preview 畫面。使用者明確同意合併後，PR #8 合併至 `main`，提交為 `29576b7f6d30b1ce69b78edd6ff7dd8f654470e1`；Vercel 對此提交的 Production 狀態由 `pending` 變為 `success`。
+- 以上指令、退出碼、失敗與重試摘要見[PL-053 完整整合 log](../evidence/command-logs/PL-053_github-integration.log)。外部站台未做資安掃描，也未取得部署後 Live 端點功能驗證；本機 `localhost:3001` 仍是唯一動態安全掃描標的。
+
+## PL-054｜報告與 PDF 更新
+
+- 日期：2026-12-17（Asia/Taipei）。修正原報告中「網站修補尚未推送」的舊狀態，補入 PR #8、合併提交、Vercel 狀態與 `semver` 新公告修補，保留 12 月 15 日本機掃描數據的原始時間脈絡。
+- `python3 hw3-work/lab-notes/render-report-pdf.py` 退出碼 0；PDF 仍為 5 頁，內嵌前後比較圖。讀回檢查 61 個 Markdown 相對連結均存在，PDF 可抽取 PR、`semver` 與 Production 內容；`git diff --check` 退出碼 0。詳見[PL-054 log](../evidence/command-logs/PL-054_report-refresh.log)。

@@ -1,0 +1,7 @@
+PL-054 | 2026-12-17 Asia/Taipei | HW3 報告更新與驗證
+依 PR #8、main 合併提交與 Vercel Production 狀態，更新 README、報告、作業區摘要及 PL-053 紀錄。
+python3 hw3-work/lab-notes/render-report-pdf.py -> 退出碼 0；PDF 5 頁。
+PyMuPDF 讀回 PDF -> 5 頁、1 個內嵌圖片資源；可抽取 PR #8、semver、Production 字樣。
+相對連結檢查 -> 61 個，缺失 0。
+git diff --check -> 退出碼 0。
+未將既有未追蹤的 Step prompt example.pdf 納入本次更新。

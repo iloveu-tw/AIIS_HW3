@@ -3,8 +3,8 @@
 - **作業標的：** 既有 `taiwan-weather-site`，本機 `http://localhost:3001`
 - **網站原始碼 GitHub：** [iloveu-tw/0921_TW_weather_site](https://github.com/iloveu-tw/0921_TW_weather_site)
 - **Live Demo Site（未掃描）：** [taiwan-weather-site.vercel.app](https://taiwan-weather-site.vercel.app/)
-- **執行日期：** 2026 年 12 月 15 日（Asia/Taipei）
-- **網站修補分支：** `codex/hw3-security`；基準 commit `6f532b8f0d4215a522e47fd3ae88f051bd734e10`
+- **本機掃描日期：** 2026 年 12 月 15 日；**GitHub 合併日期：** 2026 年 12 月 17 日（Asia/Taipei）
+- **網站修補版本：** 初始分支 `codex/hw3-security`（`d391345`）；整合 PR [#8](https://github.com/iloveu-tw/0921_TW_weather_site/pull/8)；`main` 合併提交 [`29576b7`](https://github.com/iloveu-tw/0921_TW_weather_site/commit/29576b7f6d30b1ce69b78edd6ff7dd8f654470e1)
 - **執行環境：** macOS、Next.js 16.3.5 → 16.5.1、Node.js 24.21.0（驗收）、ZAP 2.17.1、Semgrep 1.189.0
 
 > **判讀原則：** 掃描器告警、套件公告、已確認的設定缺口與已證實可利用漏洞是不同層次。本次確認了回應標頭的設定缺口，以及使用受公告影響的套件版本；沒有進行利用驗證，不能宣稱取得系統權限、資料外洩或網站已無弱點。
@@ -28,11 +28,11 @@
 
 網站是 **Next.js／React／TypeScript**，公開首頁 `GET /` 由瀏覽器呼叫 `GET /api/weather`，伺服器以唯讀查詢取得 Neon PostgreSQL 的既有測站資料。`/api/refresh` 是帶 Bearer 授權的同步端點，會連到 CWA 並可能更新資料庫，因此本次只做原始碼審查，不送出有效授權請求。實際檔案及資料流見[架構紀錄](../lab-notes/architecture.md)。Whitepaper 中的 Flask、SQLite、FastAPI 是教學示例，沒有套用到此網站。
 
-**唯一動態掃描標的** 是本機 `127.0.0.1:3001`（與 `localhost:3001` 等價）。ZAP 計畫只指定 `GET /` 和 `GET /api/weather`，未配置 spider、active scan、其他本機埠或外部 URL。原專案的 [Live Demo Site](https://taiwan-weather-site.vercel.app/) 僅供讀者辨認網站，**未對其執行掃描或驗證**。CWA、Neon、Vercel、Esri、OpenStreetMap 均不是掃描標的。`npm audit` 向套件登錄服務查詢公告，不屬於對外部網站的動態安全掃描。完整界線及版本見[scope.md](../lab-notes/scope.md)。
+**唯一動態掃描標的** 是本機 `127.0.0.1:3001`（與 `localhost:3001` 等價）。ZAP 計畫只指定 `GET /` 和 `GET /api/weather`，未配置 spider、active scan、其他本機埠或外部 URL。[Live Demo Site](https://taiwan-weather-site.vercel.app/) 曾於合併前在瀏覽器開啟作一般功能觀察，**未對其執行資安掃描**；合併後仍缺少 Live 功能驗證。CWA、Neon、Vercel、Esri、OpenStreetMap 均不是掃描標的。`npm audit` 向套件登錄服務查詢公告，不屬於對外部網站的動態安全掃描。完整界線及版本見[scope.md](../lab-notes/scope.md)。
 
-掃描前網站位於 `codex/p1-06-staging`、commit `6f532b8`，以 `npm run dev -- -p 3001` 啟動。原網站已有一份修改及三份未追蹤文件，均非本次產生；HW3 修補另建 `codex/hw3-security` 分支，沒有改動那些文件，也未合併或部署正式站。
+掃描前網站位於 `codex/p1-06-staging`、commit `6f532b8`，以 `npm run dev -- -p 3001` 啟動。原工作目錄已有未提交文件，均非本次產生；HW3 修補另建 `codex/hw3-security` 分支，沒有改動那些文件。12 月 17 日再從當時最新的 `origin/main` 建立隔離 worktree，僅套用三個安全修補檔案，經驗收後由 PR #8 合併至正式分支。
 
-[天氣網站原始碼倉庫](https://github.com/iloveu-tw/0921_TW_weather_site)供查閱原專案；本次 `codex/hw3-security` 的安全修補仍是本機未提交差異，GitHub 網站倉庫目前不能作為修補已上傳的證據。修補內容以本作業倉庫的[原始 Diff](../evidence/verification/PL-029_security-change.diff)與本機驗收紀錄為準。
+[天氣網站原始碼倉庫](https://github.com/iloveu-tw/0921_TW_weather_site)的 `main` 已納入修補；[PR #8](https://github.com/iloveu-tw/0921_TW_weather_site/pull/8)提供合併及檔案差異紀錄。本作業倉庫的[原始 Diff](../evidence/verification/PL-029_security-change.diff)保留 12 月 15 日本機初次修補；12 月 17 日另因新公告將鎖檔中的 `semver` 6.3.1／7.8.5 更新為 6.3.2／7.8.6，詳見[整合紀錄](../lab-notes/process-log.md)。
 
 ## 三、方法、工具與初掃
 
@@ -81,7 +81,7 @@ ZAP `10109 Modern Web Application` 是資訊提示，並非待修補漏洞。Sem
 
 `unsafe-eval` 只在開發模式加入；正式模式的[實際標頭](../evidence/verification/PL-039_production-home.headers)已無此值。腳本 `unsafe-inline` 若要改成逐次 nonce，依 [Next.js CSP 指南](https://nextjs.org/docs/app/guides/content-security-policy)需讓目前靜態預產生的首頁改成動態渲染，連帶影響快取與效能；樣式 `unsafe-inline` 也需盤點 Next.js 與 Leaflet 的行內樣式並測試各地圖圖層。這些工作尚未完成，因此**不能宣稱 CSP 已完全修復，也不能宣稱存在已證實的 XSS 利用**。ZAP 的 [CSP 被動規則](https://www.zaproxy.org/docs/alerts/10055/)對允許值提出警示，詳見[人工判讀](../lab-notes/review.md)。
 
-套件公告同條件重查為全量 12→0、執行階段 3→0；Semgrep 前後均為 0。這是 2026-12-15 的工具與公告快照，不保證之後沒有新公告，也不取代滲透測試。
+套件公告在 12 月 15 日同條件重查為全量 12→0、執行階段 3→0；Semgrep 前後均為 0。12 月 17 日整合時新出現一項 `semver` 開發依賴公告，更新鎖檔後再次 `npm audit` 為 0。這些都是當日快照，不保證之後沒有新公告，也不取代滲透測試。
 
 ## 七、指令執行過程與 logs 摘要
 
@@ -100,11 +100,15 @@ ZAP `10109 Modern Web Application` 是資訊提示，並非待修補漏洞。Sem
 
 修補前後的單次 `curl --noproxy '*' --max-redirs 0` 指令與輸出另見 [PL-006](../evidence/command-logs/PL-006_home-curl.log)、[PL-007](../evidence/command-logs/PL-007_weather-api-curl.log)、[PL-026](../evidence/command-logs/PL-026_home-curl.log)、[PL-027](../evidence/command-logs/PL-027_weather-api-curl.log)。ZAP 計畫首次因相對路徑解析失敗，使用絕對路徑重試；圖表首次因字型快取不可寫而重試，兩者也未從紀錄中刪去。
 
+12 月 17 日 GitHub 整合的提交、指令、首次 Node 22 測試失敗、Node 24 重試、`semver` 公告修補、PR、Vercel 狀態見[PL-053 整合 log](../evidence/command-logs/PL-053_github-integration.log)及[過程紀錄](../lab-notes/process-log.md)。
+
 ## 八、功能驗收、限制與結論
 
 修補後使用 Node.js 24.21.0，既有固定測試 **8/8 通過**，lint、TypeScript 型別檢查及 Next.js 正式建置均以退出碼 0 完成。開發與正式模式的首頁、公開 API 皆回 HTTP 200；正式模式瀏覽器可顯示 GIS 地圖及 873 筆測站資料。逐項預期、實際與證據見[驗收表](../lab-notes/test-evidence.md)。程式修補未更動 `/api/refresh` 授權邏輯、真實金鑰或 Neon 資料。
 
 本次的限制是：只對兩個公開 GET 做低負載被動掃描，沒有 spider、active scan、利用測試、有效授權同步、外部站台掃描或完整 Git 歷史秘密掃描；修補前缺乏同條件完整頁面截圖；CSP 在正式模式仍有兩種 `unsafe-inline` 告警。`npm audit` 的 0 筆結果只代表當日公告查詢。`/api/refresh`、資料驗證與秘密管理主要採程式及既有測試審查，未對正式系統作端對端寫入。詳細秘密審查見[secret-management-review.md](../lab-notes/secret-management-review.md)。
+
+12 月 17 日 [PR #8](https://github.com/iloveu-tw/0921_TW_weather_site/pull/8) 已合併，Vercel 對合併提交回報 Production `success`。本環境對 Preview 的瀏覽器與 HTTP 讀取逾時，因此只有 Vercel `Ready` 與本機建置／測試證據，**未取得 Preview 畫面或部署後 Live 端點功能驗證**；亦未對外部網站進行資安掃描。正式網站狀態不得取代上述本機掃描證據。
 
 **結論：** 本次完成了可追溯的本機安全改善：四種原始 ZAP 標頭／資訊揭露告警已消失、受公告影響的執行階段套件已更新且當日公告歸零、網站既有功能驗收通過。CSP 仍屬部分改善；若後續要求嚴格 CSP，需另行評估 nonce 或 hash 方案、靜態頁面改動及 Leaflet 樣式回歸。此報告不將尚未驗證的風險寫成已攻破或已完全消除。
 
@@ -113,5 +117,5 @@ ZAP `10109 Modern Web Application` 是資訊提示，並非待修補漏洞。Sem
 - [全程指令與判定紀錄](../lab-notes/process-log.md)、[告警人工判讀](../lab-notes/review.md)、[修補差異審查](../lab-notes/diff-review.md)、[驗收證據](../lab-notes/test-evidence.md)。
 - 原始 JSON：`evidence/scan-before/`、`evidence/scan-after/`、`evidence/verification/`；完整命令輸出：`evidence/command-logs/`。PDF 內嵌圖 1 與本報告摘要，原始 log 檔另隨作業目錄保存。
 - 課堂文件：`AIIS_HW3.pdf`、`AIIS_Security_Whitepaper.pdf`、`20261207_上課錄音.txt`；與本網站的對照見專案根目錄 `HW3_完整執行計畫.md`。
-- 網站原始碼 GitHub：[iloveu-tw/0921_TW_weather_site](https://github.com/iloveu-tw/0921_TW_weather_site)；[Live Demo Site](https://taiwan-weather-site.vercel.app/)（未掃描）；HW3 報告與證據 GitHub：[iloveu-tw/AIIS_HW3](https://github.com/iloveu-tw/AIIS_HW3)。
+- 網站原始碼 GitHub：[iloveu-tw/0921_TW_weather_site](https://github.com/iloveu-tw/0921_TW_weather_site)；[Live Demo Site](https://taiwan-weather-site.vercel.app/)（未執行資安掃描）；HW3 報告與證據 GitHub：[iloveu-tw/AIIS_HW3](https://github.com/iloveu-tw/AIIS_HW3)。
 - [Next.js CSP 官方指南](https://nextjs.org/docs/app/guides/content-security-policy)、[ZAP CSP 告警說明](https://www.zaproxy.org/docs/alerts/10055/)、[ZAP 被動掃描說明](https://www.zaproxy.org/docs/desktop/start/features/pscan/)。

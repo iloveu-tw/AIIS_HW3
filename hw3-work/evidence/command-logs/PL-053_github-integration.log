@@ -1,0 +1,31 @@
+PL-053 | 2026-12-17 Asia/Taipei | 天氣網站 GitHub 整合與部署核對
+範圍：Git / npm / 本機建置與測試 / GitHub 與 Vercel 狀態；未對外部網站執行資安掃描。
+
+原工作目錄：/Users/summer/NCHU_project/AIIS_L03/taiwan-weather-site
+git rev-parse HEAD -> d391345ebb11c4d918100cac1b3578b37ecbc9fd
+git ls-remote --heads origin codex/hw3-security -> d391345ebb11c4d918100cac1b3578b37ecbc9fd (退出碼 0)
+原工作目錄另有既存未提交文件，未納入修補提交。
+
+整合 worktree：/Users/summer/.codex/worktrees/hw3-security/taiwan-weather-site
+git worktree add -b codex/hw3-security-main <worktree> origin/main -> 退出碼 0；基準 a9b4594
+git cherry-pick d391345ebb11c4d918100cac1b3578b37ecbc9fd -> 退出碼 0；提交 37d9cbb；只改 next.config.ts、package.json、package-lock.json
+npm ci --ignore-scripts -> 退出碼 0；初次公告 1 moderate
+npm audit --json -> 退出碼 1；semver 傳遞開發依賴 6.3.1、7.8.5；GHSA-rfgr-cjwv-66j6；fixAvailable=true
+npm audit fix --package-lock-only -> 退出碼 0；semver 更新至 6.3.2、7.8.6；輸出 found 0 vulnerabilities；鎖檔僅 12 行差異
+npm test (系統預設 Node 22.16.0) -> 退出碼 1；ERR_UNKNOWN_FILE_EXTENSION .ts
+PATH=/Users/summer/.nvm/versions/node/v24.21.0/bin:$PATH npm test -> 退出碼 0；8 tests, 8 pass, 0 fail
+npm run lint -> 退出碼 0
+PATH=/Users/summer/.nvm/versions/node/v24.21.0/bin:$PATH npx tsc --noEmit --incremental false -> 退出碼 0
+PATH=/Users/summer/.nvm/versions/node/v24.21.0/bin:$PATH npm run build -> 退出碼 0；Next.js 16.5.1，首頁靜態產生，四個 API 路由正常編譯
+git commit -m 'Update semver transitive dependencies for new advisory' -> 退出碼 0；7a850c7
+git push -u origin codex/hw3-security-main -> 退出碼 0
+gh pr create --draft --base main --head codex/hw3-security-main -> 退出碼 0；PR #8 https://github.com/iloveu-tw/0921_TW_weather_site/pull/8
+gh pr view 8 --json statusCheckRollup,comments,headRefOid,url,isDraft -> Vercel Preview Ready / SUCCESS；head 7a850c741824f682bd8bafe140fb032cadb25682
+Preview URL: https://taiwan-weather-site-git-codex-hw3-security-main-taiwan-weather1.vercel.app
+Preview 瀏覽器控制無法取得分頁；一般 HTTP GET 首頁與 /api/weather 在本環境逾時，已中止，故未保留畫面或 HTTP 功能驗證結果。Vercel Ready 不等於人工畫面驗證。
+gh pr ready 8 -> 退出碼 0
+gh pr merge 8 --merge -> 退出碼 0
+gh pr view 8 --json state,mergedAt,mergeCommit,url,statusCheckRollup -> MERGED；2026-12-17T03:16:12Z；merge 29576b7f6d30b1ce69b78edd6ff7dd8f654470e1
+git ls-remote origin refs/heads/main -> 同一 merge commit，退出碼 0
+gh api repos/iloveu-tw/0921_TW_weather_site/commits/<merge>/status -> 初次 pending，重查 success；Vercel Production: https://vercel.com/taiwan-weather1/taiwan-weather-site/HYziPQmrxtk6TjEpWzSSRVxytsA2
+部署後 Live 端點未在本環境取得功能驗證；不宣稱外部站台已經過安全重掃。
