@@ -5,3 +5,4 @@ PyMuPDF 讀回 PDF -> 5 頁、1 個內嵌圖片資源；可抽取 PR #8、semver
 相對連結檢查 -> 61 個，缺失 0。
 git diff --check -> 退出碼 0。
 未將既有未追蹤的 Step prompt example.pdf 納入本次更新。
+2026-12-17 部署後補驗：Live Demo 瀏覽器重新載入，顯示 873 個測站、GIS 地圖與資料清單；修正報告中尚未取得 Live 功能驗證的舊敘述，重新產生 PDF。

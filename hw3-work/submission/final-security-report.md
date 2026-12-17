@@ -28,7 +28,7 @@
 
 網站是 **Next.js／React／TypeScript**，公開首頁 `GET /` 由瀏覽器呼叫 `GET /api/weather`，伺服器以唯讀查詢取得 Neon PostgreSQL 的既有測站資料。`/api/refresh` 是帶 Bearer 授權的同步端點，會連到 CWA 並可能更新資料庫，因此本次只做原始碼審查，不送出有效授權請求。實際檔案及資料流見[架構紀錄](../lab-notes/architecture.md)。Whitepaper 中的 Flask、SQLite、FastAPI 是教學示例，沒有套用到此網站。
 
-**唯一動態掃描標的** 是本機 `127.0.0.1:3001`（與 `localhost:3001` 等價）。ZAP 計畫只指定 `GET /` 和 `GET /api/weather`，未配置 spider、active scan、其他本機埠或外部 URL。[Live Demo Site](https://taiwan-weather-site.vercel.app/) 曾於合併前在瀏覽器開啟作一般功能觀察，**未對其執行資安掃描**；合併後仍缺少 Live 功能驗證。CWA、Neon、Vercel、Esri、OpenStreetMap 均不是掃描標的。`npm audit` 向套件登錄服務查詢公告，不屬於對外部網站的動態安全掃描。完整界線及版本見[scope.md](../lab-notes/scope.md)。
+**唯一動態掃描標的** 是本機 `127.0.0.1:3001`（與 `localhost:3001` 等價）。ZAP 計畫只指定 `GET /` 和 `GET /api/weather`，未配置 spider、active scan、其他本機埠或外部 URL。[Live Demo Site](https://taiwan-weather-site.vercel.app/) 只作瀏覽器功能觀察，**未對其執行資安掃描**。CWA、Neon、Vercel、Esri、OpenStreetMap 均不是掃描標的。`npm audit` 向套件登錄服務查詢公告，不屬於對外部網站的動態安全掃描。完整界線及版本見[scope.md](../lab-notes/scope.md)。
 
 掃描前網站位於 `codex/p1-06-staging`、commit `6f532b8`，以 `npm run dev -- -p 3001` 啟動。原工作目錄已有未提交文件，均非本次產生；HW3 修補另建 `codex/hw3-security` 分支，沒有改動那些文件。12 月 17 日再從當時最新的 `origin/main` 建立隔離 worktree，僅套用三個安全修補檔案，經驗收後由 PR #8 合併至正式分支。
 
@@ -108,7 +108,7 @@ ZAP `10109 Modern Web Application` 是資訊提示，並非待修補漏洞。Sem
 
 本次的限制是：只對兩個公開 GET 做低負載被動掃描，沒有 spider、active scan、利用測試、有效授權同步、外部站台掃描或完整 Git 歷史秘密掃描；修補前缺乏同條件完整頁面截圖；CSP 在正式模式仍有兩種 `unsafe-inline` 告警。`npm audit` 的 0 筆結果只代表當日公告查詢。`/api/refresh`、資料驗證與秘密管理主要採程式及既有測試審查，未對正式系統作端對端寫入。詳細秘密審查見[secret-management-review.md](../lab-notes/secret-management-review.md)。
 
-12 月 17 日 [PR #8](https://github.com/iloveu-tw/0921_TW_weather_site/pull/8) 已合併，Vercel 對合併提交回報 Production `success`。本環境對 Preview 的瀏覽器與 HTTP 讀取逾時，因此只有 Vercel `Ready` 與本機建置／測試證據，**未取得 Preview 畫面或部署後 Live 端點功能驗證**；亦未對外部網站進行資安掃描。正式網站狀態不得取代上述本機掃描證據。
+12 月 17 日 [PR #8](https://github.com/iloveu-tw/0921_TW_weather_site/pull/8) 已合併，Vercel 對合併提交回報 Production `success`。本環境對 Preview 的瀏覽器與 HTTP 讀取逾時，因此沒有 Preview 畫面證據；本機建置／測試及 Vercel `Ready` 仍有保留。部署後重新載入 [Live Demo](https://taiwan-weather-site.vercel.app/)，瀏覽器顯示 873 個測站、GIS 地圖與資料清單，屬於基本功能觀察；**未對外部網站進行資安掃描**，也未對 Production 做完整功能回歸。正式網站狀態不得取代上述本機掃描證據。
 
 **結論：** 本次完成了可追溯的本機安全改善：四種原始 ZAP 標頭／資訊揭露告警已消失、受公告影響的執行階段套件已更新且當日公告歸零、網站既有功能驗收通過。CSP 仍屬部分改善；若後續要求嚴格 CSP，需另行評估 nonce 或 hash 方案、靜態頁面改動及 Leaflet 樣式回歸。此報告不將尚未驗證的風險寫成已攻破或已完全消除。
 

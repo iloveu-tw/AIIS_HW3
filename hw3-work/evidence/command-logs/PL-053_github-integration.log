@@ -28,4 +28,4 @@ gh pr merge 8 --merge -> 退出碼 0
 gh pr view 8 --json state,mergedAt,mergeCommit,url,statusCheckRollup -> MERGED；2026-12-17T03:16:12Z；merge 29576b7f6d30b1ce69b78edd6ff7dd8f654470e1
 git ls-remote origin refs/heads/main -> 同一 merge commit，退出碼 0
 gh api repos/iloveu-tw/0921_TW_weather_site/commits/<merge>/status -> 初次 pending，重查 success；Vercel Production: https://vercel.com/taiwan-weather1/taiwan-weather-site/HYziPQmrxtk6TjEpWzSSRVxytsA2
-部署後 Live 端點未在本環境取得功能驗證；不宣稱外部站台已經過安全重掃。
+部署後 Live Demo 於瀏覽器重新載入，顯示 873 個測站、GIS 地圖與資料清單，屬基本功能觀察；不宣稱外部站台已經過安全重掃或完整功能回歸。

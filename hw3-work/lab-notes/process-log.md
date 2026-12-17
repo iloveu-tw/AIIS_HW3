@@ -179,7 +179,7 @@
 - 日期：2026-12-17（Asia/Taipei）。先確認原 `codex/hw3-security` 已推送為 `d391345`。因其基底與最新 `main` 分歧，建立隔離 worktree，從 `origin/main` 的 `a9b4594` 套用安全修補；與 `main` 相比僅變更 `next.config.ts`、`package.json`、`package-lock.json`，保留原工作目錄的未提交文件。
 - `npm ci` 新發現 `semver` 傳遞開發依賴一項中等風險公告；`npm audit fix --package-lock-only` 將受影響的 6.3.1／7.8.5 更新為 6.3.2／7.8.6，當日 `npm audit` 回報 0 筆。系統 Node 22 跑 `.ts` 測試首次失敗；改用 Node 24 後 8/8 通過，ESLint、TypeScript 與正式建置均通過。
 - 推送 `codex/hw3-security-main`，建立 [PR #8](https://github.com/iloveu-tw/0921_TW_weather_site/pull/8)；Vercel Preview 狀態為 `Ready`。本環境無法取得 Preview 瀏覽器畫面，HTTP 讀取亦逾時，故不宣稱已人工驗證 Preview 畫面。使用者明確同意合併後，PR #8 合併至 `main`，提交為 `29576b7f6d30b1ce69b78edd6ff7dd8f654470e1`；Vercel 對此提交的 Production 狀態由 `pending` 變為 `success`。
-- 以上指令、退出碼、失敗與重試摘要見[PL-053 完整整合 log](../evidence/command-logs/PL-053_github-integration.log)。外部站台未做資安掃描，也未取得部署後 Live 端點功能驗證；本機 `localhost:3001` 仍是唯一動態安全掃描標的。
+- 以上指令、退出碼、失敗與重試摘要見[PL-053 完整整合 log](../evidence/command-logs/PL-053_github-integration.log)。部署後 Live Demo 於瀏覽器重新載入，顯示 873 個測站、GIS 地圖與資料清單，屬基本功能觀察；外部站台未做資安掃描或完整回歸，本機 `localhost:3001` 仍是唯一動態安全掃描標的。
 
 ## PL-054｜報告與 PDF 更新
 
